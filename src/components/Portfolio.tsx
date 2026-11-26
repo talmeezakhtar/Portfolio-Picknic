@@ -34,10 +34,14 @@ const SCENES: Record<SceneId, () => React.ReactElement> = {
 type Move = "right" | "left" | "down";
 const MOVES: Move[] = ["right", "down", "left", "down", "right", "down"];
 
-type Seg = { s0: number; len: number; x0: number; y0: number; x1: number; y1: number };
+type Seg = { s0: number; len: number; x0: number; y0: number; x1: number; y1: number; turn?: boolean };
 type Layout = { pos: { left: number; top: number; h: number }[]; segs: Seg[]; starts: number[]; total: number };
 
-function buildLayout(heights: number[], vw: number, vh: number): Layout {
+// On phones a sideways turn takes a long, deliberate swipe (1.8 screen heights) instead of
+// one narrow screen width, so a small flick can't throw a whole section off screen.
+const PHONE_TURN = 1.8;
+
+function buildLayout(heights: number[], vw: number, vh: number, phone: boolean): Layout {
   const pos: Layout["pos"] = [];
   const segs: Seg[] = [];
   const starts: number[] = [];
@@ -61,8 +65,9 @@ function buildLayout(heights: number[], vw: number, vh: number): Layout {
       top = top + h;
     } else {
       col += m === "right" ? 1 : -1;
-      segs.push({ s0: s, len: vw, x0: left, y0: y, x1: col * vw, y1: y });
-      s += vw;
+      const len = phone ? vh * PHONE_TURN : vw;
+      segs.push({ s0: s, len, x0: left, y0: y, x1: col * vw, y1: y, turn: phone });
+      s += len;
       top = y;
     }
   });
@@ -73,7 +78,8 @@ function cameraAt(L: Layout, s: number) {
   for (const g of L.segs) {
     if (s <= g.s0 + g.len || g === L.segs[L.segs.length - 1]) {
       const t = g.len > 0 ? Math.min(1, Math.max(0, (s - g.s0) / g.len)) : 1;
-      const e = t * t * (3 - 2 * t) * 0.35 + t * 0.65; // a touch of ease on turns
+      // phone turns ease in and out fully (soft start, soft landing); everything else keeps the light ease
+      const e = g.turn ? t * t * t * (t * (t * 6 - 15) + 10) : t * t * (3 - 2 * t) * 0.35 + t * 0.65;
       return { x: g.x0 + (g.x1 - g.x0) * e, y: g.y0 + (g.y1 - g.y0) * e };
     }
   }
@@ -186,7 +192,7 @@ export function Portfolio() {
     setHeights((prev) => (Math.abs((prev[id] ?? 0) - h) < 1 ? prev : { ...prev, [id]: h }));
   }, []);
 
-  const layout = useMemo(() => buildLayout(STAMPS.map((s) => heights[s.id] ?? vh), vw, vh), [heights, vw, vh]);
+  const layout = useMemo(() => buildLayout(STAMPS.map((s) => heights[s.id] ?? vh), vw, vh, phone), [heights, vw, vh, phone]);
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
 
