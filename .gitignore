@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# full-size originals of public/media (kept locally, site uses the WebP copies)
+/media-originals

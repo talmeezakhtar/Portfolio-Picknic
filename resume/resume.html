@@ -1,0 +1,300 @@
+<!doctype html>
+<!-- Source of public/media/jasmine-kaur-resume.pdf. Re-render from this folder:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/../public/media/jasmine-kaur-resume.pdf" "file://$PWD/resume.html" -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Jasmine Kaur — Résumé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --paper: #fbf6ea;
+    --ink: #1c1a17;
+    --soft: #5b544a;
+    --red: #c4242f;
+    --rose: #ef8fae;
+    --cobalt: #2347c9;
+    --mustard: #f2c230;
+    --leaf: #2f7d40;
+    --orange: #b35c0b;
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d9d3c6; }
+  body { font-family: "DM Sans", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    overflow: hidden;
+    background: radial-gradient(130% 90% at 25% 10%, rgba(255,255,255,.6), transparent 60%), var(--grain), var(--paper);
+  }
+
+  /* gingham picnic-cloth ribbon along the top, with a scalloped edge */
+  .ribbon {
+    height: 15mm;
+    background-color: #f4ece6;
+    background-image:
+      linear-gradient(90deg, rgba(196,36,47,.7) 50%, transparent 50%),
+      linear-gradient(0deg, rgba(196,36,47,.7) 50%, transparent 50%);
+    background-size: 7mm 7mm, 7mm 7mm;
+    -webkit-mask: radial-gradient(2.2mm at 50% 100%, #0000 98%, #000) 50% 100% / 4.4mm 100% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 2.1mm) no-repeat;
+            mask: radial-gradient(2.2mm at 50% 100%, #0000 98%, #000) 50% 100% / 4.4mm 100% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 2.1mm) no-repeat;
+  }
+
+  .inner { padding: 5mm 14mm 0 14mm; }
+
+  /* ---------- header ---------- */
+  header { display: grid; grid-template-columns: 1fr 37mm; gap: 8mm; align-items: start; }
+  .hello { font: 700 15pt/1 "Caveat", cursive; color: var(--cobalt); transform: rotate(-3deg); display: inline-block; }
+  h1 { font: 900 30pt/0.95 "Fraunces", serif; letter-spacing: -0.02em; margin-top: 1.5mm; }
+  .role { margin-top: 2mm; font: 600 11pt/1.25 "Fraunces", serif; }
+  .role span { color: var(--red); }
+  .intro { margin-top: 2.2mm; font-size: 8.9pt; line-height: 1.45; color: var(--soft); max-width: 118mm; }
+  .contact { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 2mm 2.5mm; }
+  .chip {
+    font: 700 7pt/1 "Space Mono", monospace; letter-spacing: .01em;
+    padding: 1.3mm 2.2mm; border: 0.35mm solid var(--ink); border-radius: 99px; background: #fff;
+    color: var(--ink); text-decoration: none; white-space: nowrap;
+  }
+  .chip b { color: var(--red); }
+
+  .polaroid {
+    position: relative; margin-top: 2mm;
+    background: #fffdf7; padding: 2.2mm 2.2mm 9mm;
+    transform: rotate(3deg);
+    box-shadow: 0 .4mm .6mm rgba(40,10,10,.25), 1.5mm 4mm 6mm -2mm rgba(40,10,10,.35);
+  }
+  .polaroid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 2mm; text-align: center; font: 700 12pt/1 "Caveat", cursive; color: var(--soft); }
+  .tape {
+    position: absolute; top: -3mm; left: 50%; width: 20mm; height: 6mm; transform: translateX(-50%) rotate(-4deg);
+    background: rgba(250,240,200,.78); clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+  }
+
+  /* ---------- highlight stamps ---------- */
+  .stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 4.5mm; }
+  .stamp {
+    --c: var(--red);
+    padding: 1.6mm;
+    background: #fffdf7;
+    -webkit-mask: radial-gradient(circle 0.9mm at center, #0000 96%, #000) -1.15mm -1.15mm / 2.3mm 2.3mm, linear-gradient(#000 0 0) content-box;
+            mask: radial-gradient(circle 0.9mm at center, #0000 96%, #000) -1.15mm -1.15mm / 2.3mm 2.3mm, linear-gradient(#000 0 0) content-box;
+    filter: drop-shadow(0 .4mm .5mm rgba(40,10,10,.25));
+  }
+  .stamp > div {
+    background: var(--c); color: #fff; padding: 2mm 2.4mm 1.8mm; min-height: 14.5mm;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background-image: repeating-linear-gradient(35deg, rgba(0,0,0,.08) 0 .3mm, transparent .3mm 1mm);
+  }
+  .stamp .big { font: 900 14pt/1 "Fraunces", serif; }
+  .stamp .small { font: 700 6.2pt/1.2 "Space Mono", monospace; text-transform: uppercase; letter-spacing: .04em; }
+  .stamp:nth-child(2) { --c: var(--cobalt); transform: rotate(1.2deg); }
+  .stamp:nth-child(3) { --c: var(--leaf); transform: rotate(-1deg); }
+  .stamp:nth-child(4) { --c: var(--orange); transform: rotate(1.5deg); }
+  .stamp:nth-child(1) { transform: rotate(-1.5deg); }
+
+  /* ---------- body ---------- */
+  .cols { display: grid; grid-template-columns: 1fr 54mm; gap: 8mm; margin-top: 5mm; }
+  h2 {
+    display: inline-flex; align-items: center; gap: 2mm;
+    font: 700 8pt/1 "Space Mono", monospace; letter-spacing: .18em; text-transform: uppercase;
+    margin: 0 0 2.4mm;
+  }
+  h2::before {
+    content: ""; width: 3.2mm; height: 3.8mm; background: var(--h, var(--red));
+    box-shadow: 0 0 0 .5mm #fffdf7, 0 0 0 .8mm var(--h, var(--red));
+  }
+  section + section { margin-top: 4.2mm; }
+
+  .job { position: relative; padding-left: 4.5mm; border-left: .35mm dashed rgba(28,26,23,.25); }
+  .job + .job { margin-top: 2.8mm; }
+  .job::before { content: ""; position: absolute; left: -1.25mm; top: 1.4mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--dot, var(--red)); }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .job h3 { font: 600 10.4pt/1.2 "Fraunces", serif; }
+  .job h3 em { font-style: normal; color: var(--soft); font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 9.4pt; }
+  .when { font: 400 7.4pt/1 "Space Mono", monospace; color: var(--soft); white-space: nowrap; }
+  .note { font: 700 10.5pt/1.1 "Caveat", cursive; color: var(--cobalt); margin-top: .6mm; }
+  ul { margin-top: .8mm; padding-left: 3.6mm; }
+  li { font-size: 8.3pt; line-height: 1.36; color: #2d2a25; }
+  li::marker { color: var(--red); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 1.3mm; }
+  .tag { font-size: 7.4pt; font-weight: 500; padding: .9mm 1.9mm; border-radius: 1mm; background: #fff; box-shadow: 0 .2mm .5mm rgba(40,10,10,.18); }
+  .tag:nth-child(3n+1) { transform: rotate(-1deg); }
+  .tag:nth-child(3n+2) { transform: rotate(.8deg); }
+
+  .passport { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm; }
+  .pp {
+    border: .6mm double var(--c, var(--red)); color: var(--c, var(--red)); border-radius: 99px;
+    padding: .7mm 1.6mm; text-align: center; font: 700 6.6pt/1.15 "Space Mono", monospace; text-transform: uppercase;
+  }
+  .pp small { display: block; font-weight: 400; font-size: 6pt; letter-spacing: .08em; opacity: .85; }
+  .pp:nth-child(4n+2) { --c: var(--cobalt); transform: rotate(-2deg); }
+  .pp:nth-child(4n+3) { --c: var(--leaf); transform: rotate(1.5deg); }
+  .pp:nth-child(4n) { --c: #7b4fc9; transform: rotate(-1deg); }
+
+  .edu div + div { margin-top: 1.6mm; }
+  .edu b { display: block; font: 600 8.8pt/1.2 "Fraunces", serif; }
+  .edu span { display: block; font-size: 7.4pt; color: var(--soft); line-height: 1.35; }
+
+  .also { background: #fff; padding: 3mm 3.2mm; transform: rotate(-1deg); box-shadow: 0 .3mm .6mm rgba(40,10,10,.2), 1mm 3mm 5mm -2mm rgba(40,10,10,.3); }
+  .also p { font-size: 7.8pt; line-height: 1.4; color: #2d2a25; }
+  .also p + p { margin-top: 1.5mm; }
+  .also .h { font: 700 12pt/1 "Caveat", cursive; color: var(--red); margin-bottom: 1mm; }
+
+  footer {
+    position: absolute; left: 14mm; right: 14mm; bottom: 6mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font: 700 11pt/1 "Caveat", cursive; color: var(--soft);
+  }
+  footer .doodles { display: flex; gap: 3mm; align-items: center; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="ribbon"></div>
+  <div class="inner">
+    <header>
+      <div>
+        <span class="hello">hello, namaste, sat sri akal ✿</span>
+        <h1>Jasmine Kaur</h1>
+        <p class="role">Social media &amp; content creator <span>·</span> singer <span>·</span> sketch artist</p>
+        <p class="intro">
+          I make scroll-stopping content for fashion brands and for my own page, where one reel reached
+          <b>8 million views</b>. Four years of listening to customers and coaching teams taught me how people think,
+          and I bring that to every caption, hook and campaign. Based in New Delhi, fluent in English, Hindi and Punjabi.
+        </p>
+        <div class="contact">
+          <a class="chip" href="mailto:jasminek1503@gmail.com">✉ jasminek1503@gmail.com</a>
+          <a class="chip" href="https://www.linkedin.com/in/jasmine-kaur-025b5b209/"><b>in</b> linkedin.com/in/jasmine-kaur-025b5b209</a>
+          <a class="chip" href="https://www.instagram.com/jas_is_meann/">◎ @jas_is_meann</a>
+          <span class="chip">⌂ New Delhi</span>
+        </div>
+      </div>
+      <figure class="polaroid">
+        <span class="tape"></span>
+        <img src="../media-originals/photos/hero.jpeg" alt="Jasmine Kaur" />
+        <figcaption>that's me ✿</figcaption>
+      </figure>
+    </header>
+
+    <div class="stamps">
+      <div class="stamp"><div><span class="big">8M</span><span class="small">views on one<br />of my reels</span></div></div>
+      <div class="stamp"><div><span class="big">780K</span><span class="small">likes on that<br />same reel</span></div></div>
+      <div class="stamp"><div><span class="big">2</span><span class="small">fashion brands'<br />socials handled</span></div></div>
+      <div class="stamp"><div><span class="big">7</span><span class="small">languages<br />spoken</span></div></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <section>
+          <h2>Social &amp; content</h2>
+          <div class="job">
+            <div class="job-head"><h3>Queens n Dolls <em>· Social media &amp; content</em></h3><span class="when">2026</span></div>
+            <p class="note">Delhi fashion label · kurtis &amp; dresses</p>
+            <ul>
+              <li>Ran the brand's Instagram: concepts, shoots, editing and captions for reels and carousels.</li>
+              <li>Made street-style reels ("strangers try on our dresses" at Khan Market) and a "roadside runway" product reel with a "comment LINK to shop" call to action.</li>
+              <li>Created collab carousels with my own page so posts reached both audiences at once.</li>
+            </ul>
+          </div>
+          <div class="job" style="--dot: var(--cobalt)">
+            <div class="job-head"><h3>Dope Chique <em>· Social media handling</em></h3><span class="when">2025</span></div>
+            <p class="note">streetwear label · 82.5K Instagram community</p>
+            <ul>
+              <li>Planned and posted drop announcements, product shoots and captions in the brand's voice, keeping the feed like a lookbook.</li>
+            </ul>
+          </div>
+          <div class="job" style="--dot: var(--orange)">
+            <div class="job-head"><h3>@jas_is_meann <em>· Creator</em></h3><span class="when">ongoing</span></div>
+            <p class="note">comedy, style &amp; music reels</p>
+            <ul>
+              <li>Relatable POV reels; one reached 8M views, 780K likes and 3.1K comments on original audio.</li>
+              <li>A testing lab for hooks, posting times and formats before I use them for brands.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="--h: var(--leaf)">Corporate</h2>
+          <div class="job" style="--dot: var(--leaf)">
+            <div class="job-head"><h3>iQor <em>· Quality Analyst</em></h3><span class="when">Jul 2022 – now</span></div>
+            <ul>
+              <li>Review customer calls for quality and compliance, and spot what isn't landing with customers.</li>
+              <li>Coach agents with clear, specific feedback; turn findings into reports and process improvements for leadership.</li>
+            </ul>
+          </div>
+          <div class="job" style="--dot: var(--leaf)">
+            <div class="job-head"><h3>Ienergizer <em>· Collections Executive</em></h3><span class="when">Oct 2021 – May 2022</span></div>
+            <ul>
+              <li>Negotiated repayment options by phone and email: persuasion with empathy on sensitive topics, with accurate records.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section>
+          <h2 style="--h: var(--cobalt)">Skills</h2>
+          <div class="tags">
+            <span class="tag">Reels concepts &amp; editing</span>
+            <span class="tag">Hooks &amp; captions</span>
+            <span class="tag">Instagram strategy</span>
+            <span class="tag">Trend spotting</span>
+            <span class="tag">Brand voice</span>
+            <span class="tag">Content planning</span>
+            <span class="tag">Product shoots</span>
+            <span class="tag">Audience insight</span>
+            <span class="tag">Feedback &amp; coaching</span>
+            <span class="tag">Reporting</span>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="--h: #7b4fc9">Languages</h2>
+          <div class="passport">
+            <span class="pp">English<small>fluent</small></span>
+            <span class="pp">Hindi<small>fluent</small></span>
+            <span class="pp">Punjabi<small>fluent</small></span>
+            <span class="pp">Urdu<small>basic</small></span>
+            <span class="pp">Korean<small>basic</small></span>
+            <span class="pp">German<small>basic</small></span>
+            <span class="pp">Chinese<small>basic</small></span>
+          </div>
+        </section>
+
+        <section class="edu">
+          <h2 style="--h: var(--orange)">Education</h2>
+          <div><b>BA History &amp; Political Science</b><span>Hansraj College, University of Delhi · pursuing</span></div>
+          <div><b>Korean language</b><span>Korean Cultural Centre India · pursuing</span></div>
+          <div><b>Mandarin Chinese</b><span>University of Delhi SOL · pursuing</span></div>
+          <div><b>Class XII 87.6% · Class X 86%</b><span>GTB 3rd Centenary Public School, Delhi · 2019 – 2021</span></div>
+        </section>
+
+        <section>
+          <div class="also">
+            <p class="h">off the clock ♪</p>
+            <p>Sing live at <b>Chords &amp; Coffee</b>, Delhi, playing acoustic sets.</p>
+            <p>Fill sketchbooks with pen-and-ink drawings and digital art.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <footer>
+    <span>made with chai &amp; glitter in Delhi</span>
+    <span class="doodles" aria-hidden="true">
+      <svg width="34" height="20" viewBox="0 0 60 36" fill="none" stroke="#c4242f" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="18" r="5"/><path d="M10 6v4M10 26v4M-2 18h4M18 18h4M2 10l3 3M15 23l3 3M2 26l3-3M15 13l3-3"/><path d="M32 30h20l-2-14H34z" stroke="#2347c9"/><path d="M52 19c5 0 5 7 0 7" stroke="#2347c9"/><path d="M38 12c0-3 3-3 3-6M45 12c0-3 3-3 3-6" stroke="#2347c9"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3f9a52" stroke-width="2" stroke-linecap="round"><path d="M12 22c0-6 0-10 0-12"/><path d="M12 14c-4 0-6-2-6-5 3 0 6 2 6 5zM12 12c3 0 5-2 5-4-2 0-5 1-5 4z"/></svg>
+    </span>
+  </footer>
+</div>
+</body>
+</html>
